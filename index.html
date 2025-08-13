@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Piyush Tiwari — Software Developer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a2d9b6b6d6.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#0f1720;
+      --muted:#9aa4b2;
+      --accent:#d4af37; /* gold */
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --max-width:1100px;
+      --ff: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#050608 0%, #071023 100%);
+      color:#e6eef6;
+      font-family:var(--ff);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-bottom:80px;
+    }
+
+    .container{max-width:var(--max-width);margin:40px auto;padding:24px;}
+
+    /* Header */
+    header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;margin-bottom:18px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .avatar{width:64px;height:64px;border-radius:12px;overflow:hidden;border:2px solid rgba(212,175,55,0.12);flex-shrink:0}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .brand h1{margin:0;font-size:1.2rem;letter-spacing:0.2px}
+    .brand p{margin:0;color:var(--muted);font-size:0.86rem}
+    .cta{display:flex;gap:10px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg, rgba(212,175,55,0.14), rgba(212,175,55,0.09));border:1px solid rgba(212,175,55,0.18);color:var(--accent)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;margin:26px 0}
+    .hero-left h2{font-size:2rem;margin:0 0 10px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .skills-row{display:flex;gap:10px;flex-wrap:wrap}
+    .skill-pill{background:var(--glass);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:600;border:1px solid rgba(255,255,255,0.02)}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.02)}
+    .profile-stats{display:flex;gap:12px;flex-direction:column}
+    .stat{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}
+    .project{padding:16px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));transition:transform .28s ease, box-shadow .28s ease}
+    .project:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(3,6,20,0.6)}
+    .project h3{margin:0 0 8px}
+    .project p{color:var(--muted);margin:0 0 12px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;color:var(--muted);font-size:0.8rem}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+    .socials{display:flex;gap:12px;align-items:center}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.02);color:var(--muted);text-decoration:none}
+
+    /* Footer */
+    footer{margin-top:30px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .projects{grid-template-columns:1fr}
+      .container{padding:12px}
+      .avatar{width:72px;height:72px}
+    }
+
+    /* subtle entrance animations */
+    .fade-up{opacity:0;transform:translateY(12px);animation:fadeUp .7s forwards}
+    .delay-1{animation-delay:.12s}
+    .delay-2{animation-delay:.22s}
+    .delay-3{animation-delay:.32s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* ribbon */
+    .ribbon{display:inline-flex;gap:8px;align-items:center;background:linear-gradient(90deg,var(--accent),rgba(212,175,55,0.7));color:#091018;padding:6px 10px;border-radius:999px;font-weight:700}
+
+    /* contact form */
+    .form-control{display:flex;flex-direction:column;gap:8px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:8px;color:var(--muted);outline:none}
+    input:focus,textarea:focus{border-color:rgba(212,175,55,0.28);box-shadow:0 6px 18px rgba(212,175,55,0.05)}
+    .send{background:linear-gradient(90deg,rgba(212,175,55,0.16),rgba(212,175,55,0.09));border:1px solid rgba(212,175,55,0.18);color:var(--accent);padding:12px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="top card fade-up delay-1">
+      <div class="brand">
+        <div class="avatar"><img src="assets/piyush.JPG" alt="profile"></div>
+        <div>
+          <h1 id="name">Piyush Tiwari</h1>
+          <p id="role">Software Developer • Full-Stack • AI Enthusiast</p>
+        </div>
+      </div>
+      <div class="cta">
+        <a class="btn" href="#projects" title="See Projects">Projects</a>
+        <a class="btn primary" id="downloadBtn" href="#contact" title="Contact">Hire Me</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="card fade-up delay-2">
+          <h2>Hello — I'm <span class="ribbon">Piyush</span></h2>
+          <p>Experienced software developer specializing in ASP.NET Core, C#, JavaScript and AI integrations. I build reliable backend systems, efficient APIs, and practical automation tools for businesses.</p>
+
+          <div style="margin-top:14px">
+            <strong style="color:var(--muted);font-size:0.9rem">Core Skills</strong>
+            <div class="skills-row" style="margin-top:8px">
+              <div class="skill-pill">ASP.NET Core</div>
+              <div class="skill-pill">C#</div>
+              <div class="skill-pill">JavaScript</div>
+              <div class="skill-pill">SQL</div>
+              <div class="skill-pill">WhatsApp API</div>
+              <div class="skill-pill">Automation</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:16px;align-items:center">
+            <a class="btn" href="#contact">Let's talk</a>
+            <a class="btn" href="#" id="resumeLink">Download Resume</a>
+          </div>
+        </div>
+
+        <div class="card fade-up delay-3" style="margin-top:18px">
+          <h3>Featured Projects</h3>
+          <div class="projects" id="projectList">
+            <div class="project">
+              <h3>AI WhatsApp Notification System</h3>
+              <p>Automated messaging system for visitor approvals with QR delivery and admin actions.</p>
+              <div class="tags"><span class="tag">C#</span><span class="tag">WhatsApp API</span><span class="tag">SQL</span></div>
+            </div>
+            <div class="project">
+              <h3>Dynamic E-commerce Cart</h3>
+              <p>Full-stack add-to-cart management using stored procedures and jQuery for dynamic UX.</p>
+              <div class="tags"><span class="tag">jQuery</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span></div>
+            </div>
+            <div class="project">
+              <h3>Formi AI Voice Agent (Prototype)</h3>
+              <p>Voice-agent integration for form-filling and automations using speech-to-text APIs.</p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">Speech</span><span class="tag">AI</span></div>
+            </div>
+            <div class="project">
+              <h3>Slider + Video Integration</h3>
+              <p>Responsive banner slider supporting images and video with graceful fallbacks.</p>
+              <div class="tags"><span class="tag">Frontend</span><span class="tag">UX</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card fade-up delay-2" style="height:fit-content;">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+          <div style="flex:1">
+            <h3 style="margin:0">Profile</h3>
+            <p style="margin:6px 0 0;color:var(--muted)">Available for freelance & contract work • Remote</p>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat"><div><strong>Location</strong><div style="color:var(--muted)">India</div></div><div style="color:var(--muted)"><i class="fas fa-map-marker-alt"></i></div></div>
+          <div class="stat"><div><strong>Experience</strong><div style="color:var(--muted)">5+ Years</div></div><div style="color:var(--muted)"><i class="fas fa-briefcase"></i></div></div>
+          <div class="stat"><div><strong>Hourly Rate</strong><div style="color:var(--muted)">$8 - $25 / hr</div></div><div style="color:var(--muted)"><i class="fas fa-dollar-sign"></i></div></div>
+          <div class="stat"><div><strong>Contact</strong><div style="color:var(--muted)">piyush@example.com</div></div><div style="color:var(--muted)"><i class="fas fa-envelope"></i></div></div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:10px">
+          <a class="btn" href="#" id="linkLinkedIn"><i class="fab fa-linkedin"></i>&nbsp;LinkedIn</a>
+          <a class="btn" href="#" id="linkGithub"><i class="fab fa-github"></i>&nbsp;GitHub</a>
+        </div>
+
+      </aside>
+    </section>
+
+    <section id="contact" class="card fade-up delay-1" style="margin-top:18px">
+      <h3>Contact Me</h3>
+      <div class="contact-grid">
+        <div>
+          <p style="color:var(--muted)">Interested in hiring me? Send a message and I'll reply within 24 hours.</p>
+          <div style="margin-top:12px">
+            <div class="socials">
+              <a href="#"><i class="fab fa-github"></i> GitHub</a>
+              <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+              <a href="#"><i class="fas fa-phone"></i> +91 9XXXXXXXXX</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <form id="contactForm" onsubmit="return false;">
+            <div class="form-control">
+              <input id="inputName" placeholder="Your name" required />
+              <input id="inputEmail" placeholder="Your email" type="email" required />
+              <textarea id="inputMessage" placeholder="Message (brief)" rows="6" required></textarea>
+              <div style="display:flex;gap:10px;justify-content:flex-end">
+                <button class="send" id="sendBtn">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> Piyush Tiwari — Built with care • Hosted on GitHub Pages</p>
+    </footer>
+  </div>
+
+  <script>
+    // Basic interactivity and easy customization points
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Replace these values with your real profiles
+    document.getElementById('linkLinkedIn').href = 'https://www.linkedin.com/in/your-profile';
+    document.getElementById('linkGithub').href = 'https://github.com/your-profile';
+    document.getElementById('resumeLink').addEventListener('click', function(e){
+      e.preventDefault();
+      // Add your resume url or file path
+      window.open('https://example.com/your-resume.pdf','_blank');
+    });
+
+    // Simple contact form that opens user's mail client as fallback
+    document.getElementById('sendBtn').addEventListener('click', function(e){
+      var name = document.getElementById('inputName').value.trim();
+      var email = document.getElementById('inputEmail').value.trim();
+      var msg = document.getElementById('inputMessage').value.trim();
+      if(!name||!email||!msg){alert('Please fill all fields');return}
+      var subject = encodeURIComponent('Portfolio contact from ' + name);
+      var body = encodeURIComponent('Name: '+name+'\\nEmail: '+email+'\\n\\n'+msg);
+      window.location.href = 'mailto:piyush@example.com?subject='+subject+'&body='+body;
+    });
+
+    // Small helper: change name/title quickly from URL params e.g., ?name=Jabeen
+    (function quickCustom(){
+      var params = new URLSearchParams(location.search);
+      if(params.get('name')) document.getElementById('name').innerText = params.get('name');
+      if(params.get('role')) document.getElementById('role').innerText = params.get('role');
+    })();
+
+  </script>
+
+</body>
+</html>
